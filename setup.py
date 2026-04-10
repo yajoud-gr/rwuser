@@ -15,14 +15,14 @@ config = {
     'author_email': 'f.ludwig@greyrook.com',
     'url': 'https://github.com/FlorianLudwig/rwuser',
     
-    'install_requires': ['pytest', 'perm', 'fpt'],
+    'install_requires': ['pytest', 'perm'],
     'packages': ['rwuser'],
     'entry_points': {
         'console_scripts': [
             'rwuser = rwuser.cli:main',
         ],
     },
-    'license=': "Apache Software License 2.0",
+    'license': "Apache Software License 2.0",
     'classifiers': [
         'License :: OSI Approved :: Apache Software License',
         'Programming Language :: Python :: 2',

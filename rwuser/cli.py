@@ -8,7 +8,6 @@ import argcomplete
 import tornado.ioloop
 import rw.cli
 from rw import gen
-import fpt
 import perm
 
 import rwuser
@@ -69,26 +68,6 @@ def main():
 
     argcomplete.autocomplete(ARG_PARSER)
     args = ARG_PARSER.parse_args()
-
-    if args.module is None:
-        # if executed within a project automatically determine module
-        if os.path.exists('setup.py'):
-            data = fpt.get_setup_data('setup.py')
-            pkgs = data.get('packages', [])
-            if len(pkgs) == 1:
-                args.module = pkgs[0]
-            elif len(pkgs) > 1:
-                print('Available module')
-                for i, pkg in enumerate(data['packages']):
-                    print('{}. {}'.format(i, pkg))
-                selected = None
-                while selected not in pkgs:
-                    selected = input('Select module: ')
-                    if selected.isdigit():
-                        i = int(selected)
-                        if 0 <= i <= len(pkgs):
-                            selected = pkgs[i]
-                args.module = selected
 
     if args.module is None:
         print('Module not specified')
